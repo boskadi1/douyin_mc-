@@ -1,37 +1,107 @@
 # Douyin MC
 
-Client-only Fabric mod for Minecraft 1.21.10. It opens Douyin in an in-game Chromium browser supplied by an MCEF-compatible browser mod, then exposes keybinds for common Douyin navigation.
+Minecraft 1.21.10 Fabric setup for opening Douyin through MCEF/BrowserModMCEF and controlling it in picture-in-picture mode.
+
+## What Is Included
+
+- `dist/douyin_mc-1.0.0.jar`: safe-loading placeholder mod.
+- `dist/browsermod-1.0-1.21.10.patched.jar`: patched BrowserModMCEF jar used for PiP keyboard control.
+- `tools/patch_browsermod_pip_keypress.py`: patch script used to make BrowserModMCEF send `ArrowUp` / `ArrowDown` key events to MCEF while PiP is active.
+- `src/`: Fabric client mod scaffold source.
+
+The actual working behavior currently comes from the patched BrowserModMCEF jar. The `douyin_mc-1.0.0.jar` file is only a safe-loading placeholder.
 
 ## Requirements
 
-- Minecraft Java Edition 1.21.10
-- Fabric Loader 0.17.2 or newer
-- Fabric API 0.138.4+1.21.10
-- Java 21 for building and running Minecraft 1.21.10
-- An MCEF-compatible Fabric browser runtime for 1.21.10, such as MCEF Keksuccino fork / MCBrowser / BrowserMCEF
+- Minecraft Java Edition `1.21.10`
+- Fabric Loader for `1.21.10`
+- Fabric API `0.138.4+1.21.10`
+- MCEF for Fabric `1.21.10`
+- BrowserModMCEF `1.0-1.21.10`
+- Java 21
 
-The mod does not store your Douyin username, password, cookies, tokens, or QR login data. Login is handled inside the embedded browser.
+## Install
 
-## Default Controls
+1. Open your Minecraft instance folder.
+2. Open the `mods` folder.
+3. Back up the original BrowserModMCEF jar:
 
-- `R`: open Douyin screen
-- `Page Down`: next video
-- `Page Up`: previous video
-- `Space`: play/pause
-- `O`: reload Douyin
+   ```text
+   browsermod-1.0-1.21.10.jar
+   ```
 
-Controls can be changed in Minecraft's keybind settings under the `Douyin MC` category.
+4. Copy this repository file into `mods`:
 
-## Build
+   ```text
+   dist/browsermod-1.0-1.21.10.patched.jar
+   ```
 
-```powershell
-gradle build
+5. Rename it to:
+
+   ```text
+   browsermod-1.0-1.21.10.jar
+   ```
+
+6. Optional: also copy this placeholder jar into `mods`:
+
+   ```text
+   dist/douyin_mc-1.0.0.jar
+   ```
+
+## Set Douyin As The Default Page
+
+Create or edit this file in your Minecraft instance:
+
+```text
+config/mcef/browsermod/browsertabs.json
 ```
 
-If you add a Gradle wrapper later, use:
+Use this content:
 
-```powershell
-.\gradlew.bat build
+```json
+{
+  "activeIndex": 0,
+  "tabs": [
+    {
+      "url": "https://www.douyin.com/"
+    }
+  ]
+}
 ```
 
-The built jar will be in `build/libs`.
+## Controls
+
+Default BrowserModMCEF controls:
+
+- `B`: open or close browser
+- `P`: toggle picture-in-picture mode
+- `Up`: previous video / send `ArrowUp`
+- `Down`: next video / send `ArrowDown`
+
+If the keys conflict with other mods, change them in:
+
+```text
+Options -> Controls -> BrowserMod
+```
+
+## Usage
+
+1. Start Minecraft.
+2. Press `B` to open BrowserModMCEF.
+3. Log in to Douyin in the browser.
+4. Press `P` to switch to picture-in-picture mode.
+5. Use `Up` / `Down` to switch videos.
+
+## Restore Original BrowserModMCEF
+
+If the patched jar causes problems:
+
+1. Delete the patched `browsermod-1.0-1.21.10.jar`.
+2. Restore your backed-up original BrowserModMCEF jar.
+3. Start Minecraft again.
+
+## Notes
+
+- This setup does not store Douyin usernames, passwords, cookies, tokens, or QR login data.
+- Login is handled by the embedded MCEF browser.
+- The patched jar is version-specific and was prepared for BrowserModMCEF `1.0-1.21.10`.
