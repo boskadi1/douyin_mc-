@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "douyin_mc",
+  "version": "${version}",
+  "name": "Douyin MC",
+  "description": "Open Douyin in-game and control basic feed actions with keybinds.",
+  "authors": [
+    "Codex"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.codex.douyinmc.DouyinMcRuntime"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.17.2",
+    "minecraft": "1.21.10",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "mcef": "*",
+    "mcbrowser": "*",
+    "browsermod": "*"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "key.category.douyin_mc": "抖音 MC",
+  "key.douyin_mc.open": "打开抖音",
+  "key.douyin_mc.next": "下一条视频",
+  "key.douyin_mc.previous": "上一条视频",
+  "key.douyin_mc.play_pause": "播放/暂停",
+  "key.douyin_mc.reload": "重新加载抖音",
+  "screen.douyin_mc.title": "抖音",
+  "message.douyin_mc.mcef_missing": "未找到兼容的游戏内浏览器运行时，请安装 1.21.10 可用的 MCEF/MCBrowser/BrowserMCEF。",
+  "message.douyin_mc.browser_ready": "抖音浏览器已准备好。",
+  "message.douyin_mc.browser_unavailable": "请先打开抖音。"
+}

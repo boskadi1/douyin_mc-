@@ -1,0 +1,12 @@
+{
+  "key.category.douyin_mc": "Douyin MC",
+  "key.douyin_mc.open": "Open Douyin",
+  "key.douyin_mc.next": "Next video",
+  "key.douyin_mc.previous": "Previous video",
+  "key.douyin_mc.play_pause": "Play/Pause",
+  "key.douyin_mc.reload": "Reload Douyin",
+  "screen.douyin_mc.title": "Douyin",
+  "message.douyin_mc.mcef_missing": "No compatible in-game browser runtime was found. Install MCEF/MCBrowser/BrowserMCEF for 1.21.10.",
+  "message.douyin_mc.browser_ready": "Douyin browser is ready.",
+  "message.douyin_mc.browser_unavailable": "Open Douyin first."
+}
